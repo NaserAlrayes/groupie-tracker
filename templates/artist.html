@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Name}} - Groupie Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <a href="/">Groupie Tracker</a>
+    </header>
+
+    <main>
+        <p><a href="/">Back to all artists</a></p>
+
+        <div class="artist">
+            {{if .Censored}}
+            <div class="censored">Image hidden</div>
+            {{else}}
+            <img src="{{.Image}}" alt="{{.Name}}">
+            {{end}}
+            <div>
+                <h1>{{.Name}}</h1>
+                <table>
+                    <tr><th>Creation date</th><td>{{.CreationDate}}</td></tr>
+                    <tr><th>First album</th><td>{{.FirstAlbum}}</td></tr>
+                    <tr>
+                        <th>Members</th>
+                        <td>{{range .Members}}{{.}}<br>{{end}}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <h2>Concerts</h2>
+        {{if .Concerts}}
+        <table>
+            <tr><th>Location</th><th>Dates</th></tr>
+            {{range .Concerts}}
+            <tr>
+                <td>{{.Location}}</td>
+                <td>{{range .Dates}}{{.}}<br>{{end}}</td>
+            </tr>
+            {{end}}
+        </table>
+        {{else}}
+        <p>No concerts found.</p>
+        {{end}}
+    </main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groupie Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <a href="/">Groupie Tracker</a>
+    </header>
+
+    <main>
+        <div class="search">
+            <input type="text" id="search" placeholder="Search artists, members, locations, dates..." autocomplete="off">
+            <ul id="suggestions"></ul>
+        </div>
+
+        <div class="artists">
+            {{range .}}
+            <a class="card" href="/artist/{{.ID}}">
+                {{if .Censored}}
+                <div class="censored">Image hidden</div>
+                {{else}}
+                <img src="{{.Image}}" alt="{{.Name}}">
+                {{end}}
+                <h2>{{.Name}}</h2>
+                <p>Since {{.CreationDate}}</p>
+            </a>
+            {{end}}
+        </div>
+    </main>
+
+    <script src="/static/search.js"></script>
+</body>
+</html>
