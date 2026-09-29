@@ -2,7 +2,6 @@ package main
 
 import (
 	"bytes"
-	"encoding/json"
 	"html/template"
 	"log"
 	"net/http"
@@ -55,58 +54,6 @@ func artistHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	render(w, http.StatusOK, "artist.html", artist)
-}
-
-type Suggestion struct {
-	ID   int    `json:"id"`
-	Text string `json:"text"`
-	Type string `json:"type"`
-}
-
-// searchHandler is called by the browser while the user types.
-// It returns matching suggestions as JSON.
-func searchHandler(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodGet {
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
-
-	list, err := getArtists()
-	if err != nil {
-		log.Println(err)
-		http.Error(w, "Could not load the artists", http.StatusInternalServerError)
-		return
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(search(list, r.URL.Query().Get("q")))
-}
-
-// search returns up to 10 suggestions matching the query.
-func search(list []Artist, query string) []Suggestion {
-	results := []Suggestion{}
-	q := strings.ToLower(strings.TrimSpace(query))
-	if q == "" {
-		return results
-	}
-
-	for _, a := range list {
-		add := func(text, kind string) {
-			if len(results) < 10 && strings.Contains(strings.ToLower(text), q) {
-				results = append(results, Suggestion{ID: a.ID, Text: text, Type: kind})
-			}
-		}
-		add(a.Name, "artist/band")
-		for _, m := range a.Members {
-			add(m, "member of "+a.Name)
-		}
-		for _, c := range a.Concerts {
-			add(c.Location, "location of "+a.Name)
-		}
-		add(a.FirstAlbum, "first album of "+a.Name)
-		add(strconv.Itoa(a.CreationDate), "creation date of "+a.Name)
-	}
-	return results
 }
 
 // staticHandler serves CSS and JS files, but not folder listings.

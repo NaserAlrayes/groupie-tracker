@@ -12,11 +12,6 @@
     </header>
 
     <main>
-        <div class="search">
-            <input type="text" id="search" placeholder="Search artists, members, locations, dates..." autocomplete="off">
-            <ul id="suggestions"></ul>
-        </div>
-
         <div class="artists">
             {{range .}}
             <a class="card" href="/artist/{{.ID}}">
@@ -31,7 +26,5 @@
             {{end}}
         </div>
     </main>
-
-    <script src="/static/search.js"></script>
 </body>
 </html>

@@ -15,7 +15,6 @@ func main() {
 
 	http.HandleFunc("/", homeHandler)
 	http.HandleFunc("/artist/", artistHandler)
-	http.HandleFunc("/api/search", searchHandler)
 	http.HandleFunc("/static/", staticHandler)
 
 	fmt.Println("Server running on http://localhost:8080")

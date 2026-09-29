@@ -27,49 +27,6 @@ a {
     color: #0066cc;
 }
 
-/* Search */
-
-.search {
-    position: relative;
-    margin-bottom: 20px;
-}
-
-#search {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 10px;
-    font-size: 16px;
-    border: 1px solid #aaa;
-}
-
-#suggestions {
-    position: absolute;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    background: white;
-    border: 1px solid #aaa;
-    border-top: none;
-    box-sizing: border-box;
-}
-
-#suggestions:empty {
-    display: none;
-}
-
-#suggestions li a,
-#suggestions li span {
-    display: block;
-    padding: 8px 10px;
-    color: #222;
-    text-decoration: none;
-}
-
-#suggestions li a:hover {
-    background: #eee;
-}
-
 /* Artist list */
 
 .artists {
