@@ -64,6 +64,7 @@ func staticHandler(w http.ResponseWriter, r *http.Request) {
 		showError(w, http.StatusNotFound, "File not found")
 		return
 	}
+
 	http.ServeFile(w, r, "static/"+path)
 }
 
@@ -80,7 +81,7 @@ func render(w http.ResponseWriter, status int, name string, data any) {
 	var buf bytes.Buffer
 	if err := templates.ExecuteTemplate(&buf, name, data); err != nil {
 		log.Println(err)
-		http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
+		showError(w, http.StatusInternalServerError, "500 Internal Server Error")
 		return
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
